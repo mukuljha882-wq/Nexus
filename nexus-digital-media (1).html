@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Digital Media — Connect. Collaborate. Grow.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#FF008C;
+    --secondary:#8A00FF;
+    --dark:#111111;
+    --bg:#FFFFFF;
+    --light-grey:#F6F6F6;
+    --grad: linear-gradient(120deg, var(--primary), var(--secondary));
+    --grad-soft: linear-gradient(135deg, rgba(255,0,140,0.12), rgba(138,0,255,0.12));
+    --heading-font: 'Poppins', sans-serif;
+    --body-font: 'Inter', sans-serif;
+    --radius: 20px;
+    --shadow-lift: 0 20px 40px rgba(17,17,17,0.10);
+    --shadow-soft: 0 8px 24px rgba(138,0,255,0.08);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body-font);
+    color:var(--dark);
+    background:var(--bg);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{font-family:var(--heading-font); font-weight:700; line-height:1.15;}
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  img,svg{display:block; max-width:100%;}
+  section{position:relative;}
+  .container{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  ::selection{background:var(--primary); color:#fff;}
+
+  /* Custom cursor glow */
+  .cursor-glow{
+    position:fixed;
+    width:26px; height:26px;
+    border-radius:50%;
+    border:2px solid rgba(255,0,140,0.6);
+    pointer-events:none;
+    z-index:9999;
+    transform:translate(-50%,-50%);
+    transition:width .18s ease, height .18s ease, border-color .18s ease, opacity .18s ease;
+    mix-blend-mode:normal;
+    opacity:0;
+  }
+  @media(hover:hover) and (pointer:fine){
+    .cursor-glow{opacity:1;}
+  }
+  .cursor-glow.grow{
+    width:52px; height:52px;
+    border-color:rgba(138,0,255,0.8);
+    background:rgba(255,0,140,0.06);
+  }
+
+  /* Scroll reveal */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1);
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .reveal-stagger > *{transition-delay:calc(var(--i) * 90ms);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--heading-font);
+    font-weight:600;
+    font-size:15px;
+    padding:15px 30px;
+    border-radius:100px;
+    cursor:pointer;
+    border:none;
+    transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--grad);
+    background-size:160% 160%;
+    color:#fff;
+    box-shadow:0 10px 30px rgba(255,0,140,0.30);
+    animation:gradShift 6s ease infinite;
+  }
+  .btn-primary:hover{transform:translateY(-3px) scale(1.02); box-shadow:0 16px 40px rgba(138,0,255,0.38);}
+  .btn-outline{
+    background:transparent;
+    color:var(--dark);
+    border:1.5px solid rgba(17,17,17,0.18);
+  }
+  .btn-outline:hover{border-color:var(--primary); color:var(--primary); transform:translateY(-3px);}
+  .btn-light{
+    background:#fff;
+    color:var(--primary);
+  }
+  .btn-light:hover{transform:translateY(-3px); box-shadow:0 16px 32px rgba(0,0,0,0.18);}
+
+  @keyframes gradShift{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+
+  .eyebrow{
+    font-family:var(--heading-font);
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--secondary);
+    display:inline-block;
+    margin-bottom:14px;
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:1000;
+    padding:18px 0;
+    transition:background .3s ease, box-shadow .3s ease, padding .3s ease;
+  }
+  header.scrolled{
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(16px) saturate(160%);
+    -webkit-backdrop-filter:blur(16px) saturate(160%);
+    box-shadow:0 8px 30px rgba(17,17,17,0.06);
+    padding:12px 0;
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--heading-font);
+    font-weight:800;
+    font-size:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo-mark{
+    width:34px; height:34px;
+    border-radius:10px;
+    background:var(--grad);
+    position:relative;
+    animation:logoGlow 2.4s ease-out 1;
+  }
+  @keyframes logoGlow{
+    0%{box-shadow:0 0 0 0 rgba(255,0,140,0.7);}
+    60%{box-shadow:0 0 34px 14px rgba(138,0,255,0.35);}
+    100%{box-shadow:0 0 0 0 rgba(255,0,140,0);}
+  }
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:36px;
+    font-weight:500;
+    font-size:15px;
+  }
+  .nav-links a{
+    position:relative;
+    padding:4px 0;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute; left:0; bottom:-2px;
+    height:2px; width:0%;
+    background:var(--grad);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex; gap:12px;}
+  .nav-cta .btn{padding:11px 22px; font-size:14px;}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .menu-toggle span{width:24px; height:2px; background:var(--dark); border-radius:2px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:140px 0 90px;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(255,0,140,0.16), transparent 55%),
+      radial-gradient(ellipse at 85% 75%, rgba(138,0,255,0.16), transparent 55%),
+      #ffffff;
+  }
+  .blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:.55;
+    z-index:0;
+    animation:float 14s ease-in-out infinite;
+  }
+  .blob1{width:420px; height:420px; background:var(--primary); top:-120px; left:-120px; animation-delay:0s;}
+  .blob2{width:360px; height:360px; background:var(--secondary); bottom:-140px; right:-80px; animation-delay:3s;}
+  .blob3{width:260px; height:260px; background:linear-gradient(var(--primary), var(--secondary)); top:40%; right:10%; opacity:.3; animation-delay:6s;}
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1);}
+    33%{transform:translate(30px,-40px) scale(1.08);}
+    66%{transform:translate(-20px,30px) scale(0.95);}
+  }
+
+  .hero-grid{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:60px;
+    align-items:center;
+    width:100%;
+  }
+  .hero h1{
+    font-size:clamp(38px,5vw,60px);
+    letter-spacing:-0.01em;
+  }
+  .hero h1 .accent{
+    background:var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p{
+    margin-top:22px;
+    font-size:18px;
+    color:#454545;
+    max-width:540px;
+  }
+  .hero-btns{
+    display:flex;
+    gap:16px;
+    margin-top:36px;
+    flex-wrap:wrap;
+  }
+  .hero-illustration{
+    position:relative;
+  }
+  .hero-illustration svg{width:100%; height:auto;}
+
+  /* ===== SECTION GENERIC ===== */
+  .section{padding:110px 0;}
+  .section-tight{padding:80px 0;}
+  .section-head{
+    text-align:center;
+    max-width:680px;
+    margin:0 auto 56px;
+  }
+  .section-head h2{font-size:clamp(28px,3.6vw,42px);}
+  .section-head p{margin-top:14px; color:#5a5a5a; font-size:17px;}
+  .bg-grey{background:var(--light-grey);}
+
+  /* ===== TRUSTED / STATS ===== */
+  .trust{
+    text-align:center;
+  }
+  .trust h3{font-size:clamp(24px,3vw,32px);}
+  .trust > p{max-width:620px; margin:14px auto 50px; color:#5a5a5a;}
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  .stat-card{
+    background:#fff;
+    border-radius:var(--radius);
+    padding:34px 20px;
+    box-shadow:var(--shadow-soft);
+    border:1px solid rgba(17,17,17,0.05);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .stat-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-lift);}
+  .stat-num{
+    font-family:var(--heading-font);
+    font-weight:800;
+    font-size:38px;
+    background:var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .stat-label{margin-top:6px; font-size:14px; color:#666; font-weight:500;}
+
+  /* ===== WHAT WE DO CARDS ===== */
+  .cards-4{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  .card{
+    background:#fff;
+    border-radius:var(--radius);
+    padding:34px 26px;
+    border:1px solid rgba(17,17,17,0.06);
+    transition:transform .35s cubic-bezier(.2,.8,.3,1), box-shadow .35s ease, border-color .35s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';
+    position:absolute; inset:0;
+    background:var(--grad-soft);
+    opacity:0;
+    transition:opacity .35s ease;
+  }
+  .card:hover{transform:translateY(-10px); box-shadow:var(--shadow-lift); border-color:transparent;}
+  .card:hover::before{opacity:1;}
+  .card-icon{
+    width:52px; height:52px;
+    border-radius:14px;
+    background:var(--grad);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+    position:relative; z-index:1;
+    color:#fff;
+    font-size:22px;
+  }
+  .card h4{font-size:19px; position:relative; z-index:1;}
+  .card p{margin-top:10px; font-size:14.5px; color:#5f5f5f; position:relative; z-index:1;}
+
+  /* ===== FOR BRANDS / CREATORS (left-right) ===== */
+  .split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+  }
+  .split.reverse .split-media{order:2;}
+  .split.reverse .split-text{order:1;}
+  .split-text h2{font-size:clamp(26px,3.4vw,38px); margin-bottom:20px;}
+  .split-text p{color:#5a5a5a; font-size:16.5px; margin-bottom:26px; max-width:480px;}
+  .check-list{display:flex; flex-direction:column; gap:14px; margin-bottom:34px;}
+  .check-list li{
+    display:flex; align-items:center; gap:12px;
+    font-weight:500; font-size:15.5px;
+  }
+  .check-badge{
+    width:26px; height:26px; border-radius:50%;
+    background:var(--grad);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; flex-shrink:0;
+  }
+  .split-media{
+    position:relative;
+    border-radius:28px;
+    padding:44px;
+    background:var(--grad-soft);
+    min-height:340px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .glass-panel{
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius:22px;
+    padding:30px;
+    box-shadow:0 20px 50px rgba(138,0,255,0.15);
+    width:100%;
+  }
+
+  /* ===== PROCESS TIMELINE ===== */
+  .timeline{
+    position:relative;
+    max-width:760px;
+    margin:0 auto;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:27px; top:8px; bottom:8px;
+    width:2px;
+    background:linear-gradient(var(--primary), var(--secondary));
+    opacity:.35;
+  }
+  .t-step{
+    display:flex;
+    gap:26px;
+    padding-bottom:48px;
+    position:relative;
+  }
+  .t-step:last-child{padding-bottom:0;}
+  .t-num{
+    width:56px; height:56px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:var(--grad);
+    color:#fff;
+    font-family:var(--heading-font);
+    font-weight:700;
+    font-size:20px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 24px rgba(255,0,140,0.28);
+    position:relative;
+    z-index:1;
+  }
+  .t-content{padding-top:10px;}
+  .t-content h4{font-size:18px;}
+  .t-content p{color:#666; font-size:14.5px; margin-top:6px;}
+
+  /* ===== WHY CHOOSE US (6 cards) ===== */
+  .cards-6{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .feature-card{
+    background:#fff;
+    border-radius:16px;
+    padding:28px;
+    text-align:left;
+    border:1px solid rgba(17,17,17,0.06);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .feature-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-lift);}
+  .feature-emoji{font-size:28px; margin-bottom:14px; display:block;}
+  .feature-card h4{font-size:16.5px;}
+
+  /* ===== CATEGORY GRID ===== */
+  .cat-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:18px;
+  }
+  .cat-chip{
+    background:#fff;
+    border:1px solid rgba(17,17,17,0.07);
+    border-radius:16px;
+    padding:26px 14px;
+    text-align:center;
+    font-weight:600;
+    font-size:14.5px;
+    transition:transform .3s ease, box-shadow .3s ease, background .3s ease, color .3s ease;
+    cursor:default;
+  }
+  .cat-chip .emoji{font-size:26px; display:block; margin-bottom:10px;}
+  .cat-chip:hover{
+    transform:translateY(-6px);
+    background:var(--grad);
+    color:#fff;
+    box-shadow:0 16px 30px rgba(138,0,255,0.28);
+  }
+
+  /* ===== FAQ ===== */
+  .faq-list{max-width:760px; margin:0 auto;}
+  .faq-item{
+    border-bottom:1px solid rgba(17,17,17,0.09);
+  }
+  .faq-q{
+    width:100%;
+    background:none; border:none;
+    text-align:left;
+    padding:24px 6px;
+    font-family:var(--heading-font);
+    font-weight:600;
+    font-size:16.5px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    color:var(--dark);
+  }
+  .faq-plus{
+    width:24px; height:24px;
+    flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    color:var(--primary);
+    transition:transform .3s ease;
+  }
+  .faq-item.open .faq-plus{transform:rotate(135deg); color:var(--secondary);}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .35s ease, padding .35s ease;
+    color:#5c5c5c;
+    font-size:15px;
+    padding:0 6px;
+  }
+  .faq-item.open .faq-a{max-height:220px; padding:0 6px 22px;}
+
+  /* ===== CONTACT / FINAL CTA ===== */
+  .final-cta{
+    background:var(--grad);
+    border-radius:32px;
+    padding:70px 50px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+  }
+  .final-cta::before{
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25), transparent 45%);
+  }
+  .final-cta h2{font-size:clamp(28px,4vw,44px); position:relative; z-index:1;}
+  .final-cta p{margin-top:12px; opacity:.92; position:relative; z-index:1;}
+  .final-btns{
+    display:flex; gap:16px; justify-content:center; margin-top:34px; flex-wrap:wrap;
+    position:relative; z-index:1;
+  }
+  .contact-meta{
+    display:flex; justify-content:center; gap:40px; margin-top:38px; flex-wrap:wrap;
+    position:relative; z-index:1; font-weight:500; font-size:15px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--dark);
+    color:#eaeaea;
+    padding:70px 0 30px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:40px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-logo{
+    font-family:var(--heading-font);
+    font-weight:800;
+    font-size:20px;
+    margin-bottom:10px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .footer-tag{color:#9c9c9c; font-size:14.5px; max-width:260px;}
+  .footer-col h5{font-family:var(--heading-font); font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:#bbb; margin-bottom:16px;}
+  .footer-col ul{display:flex; flex-direction:column; gap:10px;}
+  .footer-col a{color:#cfcfcf; font-size:14.5px; transition:color .25s ease;}
+  .footer-col a:hover{color:var(--primary);}
+  .footer-bottom{
+    padding-top:26px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    color:#8f8f8f; font-size:13.5px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-illustration{order:-1; max-width:420px; margin:0 auto;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .cards-4{grid-template-columns:repeat(2,1fr);}
+    .split, .split.reverse{grid-template-columns:1fr;}
+    .split.reverse .split-media{order:1;}
+    .split.reverse .split-text{order:2;}
+    .cards-6{grid-template-columns:repeat(2,1fr);}
+    .cat-grid{grid-template-columns:repeat(3,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:720px){
+    .nav-links{
+      position:fixed;
+      top:0; right:0;
+      height:100vh;
+      width:min(78vw,320px);
+      background:#fff;
+      flex-direction:column;
+      justify-content:center;
+      align-items:flex-start;
+      padding:40px;
+      gap:26px;
+      box-shadow:-10px 0 40px rgba(0,0,0,0.12);
+      transform:translateX(100%);
+      transition:transform .35s ease;
+      z-index:1001;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-cta{display:none;}
+    .menu-toggle{display:flex;}
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .cards-6{grid-template-columns:1fr;}
+    .cards-4{grid-template-columns:1fr;}
+    .final-cta{padding:50px 24px;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">
+        <span class="logo-mark"></span>
+        Nexus
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#brands">Brands</a></li>
+        <li><a href="#creators">Creators</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#creators" class="btn btn-outline">Become a Creator</a>
+        <a href="#brands" class="btn btn-primary">Hire Creators</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1>Connect <span class="accent">Brands</span> with the Right Creators.</h1>
+      <p>We help brands discover authentic creators and run high-performing influencer campaigns. We also help creators secure paid collaborations and grow long-term partnerships.</p>
+      <div class="hero-btns">
+        <a href="#creators" class="btn btn-primary">Become a Creator</a>
+        <a href="#brands" class="btn btn-outline">Hire Creators</a>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <svg viewBox="0 0 520 460" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FF008C"/>
+            <stop offset="100%" stop-color="#8A00FF"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#8A00FF"/>
+            <stop offset="100%" stop-color="#FF008C"/>
+          </linearGradient>
+        </defs>
+        <circle cx="260" cy="230" r="190" fill="url(#g1)" opacity="0.08"/>
+        <rect x="70" y="120" width="150" height="190" rx="24" fill="#fff" stroke="url(#g1)" stroke-width="2.5"/>
+        <circle cx="145" cy="175" r="30" fill="url(#g1)"/>
+        <rect x="95" y="222" width="100" height="10" rx="5" fill="#eee"/>
+        <rect x="95" y="242" width="70" height="10" rx="5" fill="#eee"/>
+        <rect x="95" y="270" width="100" height="26" rx="13" fill="url(#g1)"/>
+        <rect x="300" y="60" width="150" height="190" rx="24" fill="#fff" stroke="url(#g2)" stroke-width="2.5"/>
+        <circle cx="375" cy="115" r="30" fill="url(#g2)"/>
+        <rect x="325" y="162" width="100" height="10" rx="5" fill="#eee"/>
+        <rect x="325" y="182" width="70" height="10" rx="5" fill="#eee"/>
+        <rect x="325" y="210" width="100" height="26" rx="13" fill="url(#g2)"/>
+        <path d="M225 230 L295 175" stroke="url(#g1)" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/>
+        <circle cx="260" cy="202" r="10" fill="#FF008C"/>
+        <rect x="150" y="330" width="220" height="80" rx="20" fill="#fff" stroke="#eee" stroke-width="2"/>
+        <circle cx="185" cy="370" r="16" fill="url(#g1)"/>
+        <rect x="215" y="358" width="120" height="9" rx="4.5" fill="#eee"/>
+        <rect x="215" y="376" width="80" height="9" rx="4.5" fill="#eee"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUSTED / NETWORK ===== -->
+<section class="section-tight bg-grey">
+  <div class="container trust reveal">
+    <span class="eyebrow">Growing Every Week</span>
+    <h3>Building Our Creator Network</h3>
+    <p>We're onboarding passionate creators across Technology, Gaming, Lifestyle, Beauty, Fashion, Education, Finance, Travel and more.</p>
+    <div class="stats reveal-stagger">
+      <div class="stat-card reveal" style="--i:0">
+        <div class="stat-num" data-count="50">0</div>
+        <div class="stat-label">Brands in Database</div>
+      </div>
+      <div class="stat-card reveal" style="--i:1">
+        <div class="stat-num" data-count="150">0</div>
+        <div class="stat-label">Creators Onboarding</div>
+      </div>
+      <div class="stat-card reveal" style="--i:2">
+        <div class="stat-num" data-count="20">0</div>
+        <div class="stat-label">Niches</div>
+      </div>
+      <div class="stat-card reveal" style="--i:3">
+        <div class="stat-num" data-text="India">0</div>
+        <div class="stat-label">Focused Market</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT WE DO ===== -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What We Do</span>
+      <h2>Everything a campaign needs, in one place</h2>
+      <p>From finding the right voice to reporting the results, Nexus runs the full creator-brand loop.</p>
+    </div>
+    <div class="cards-4 reveal-stagger">
+      <div class="card reveal" style="--i:0">
+        <div class="card-icon">🎯</div>
+        <h4>Brand Campaigns</h4>
+        <p>Find creators that match your audience.</p>
+      </div>
+      <div class="card reveal" style="--i:1">
+        <div class="card-icon">🤝</div>
+        <h4>Creator Management</h4>
+        <p>We negotiate, coordinate and manage campaigns.</p>
+      </div>
+      <div class="card reveal" style="--i:2">
+        <div class="card-icon">🗺️</div>
+        <h4>Campaign Strategy</h4>
+        <p>Creative planning, timelines and reporting.</p>
+      </div>
+      <div class="card reveal" style="--i:3">
+        <div class="card-icon">📊</div>
+        <h4>Performance Tracking</h4>
+        <p>Campaign analytics and ROI insights.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOR BRANDS ===== -->
+<section class="section bg-grey" id="brands">
+  <div class="container split reveal">
+    <div class="split-text">
+      <span class="eyebrow">For Brands</span>
+      <h2>Why Brands Choose Nexus</h2>
+      <p>A single partner to plan, run and report on creator campaigns — without the back-and-forth.</p>
+      <ul class="check-list">
+        <li><span class="check-badge">✓</span> Verified creators</li>
+        <li><span class="check-badge">✓</span> Fast campaign execution</li>
+        <li><span class="check-badge">✓</span> Transparent pricing</li>
+        <li><span class="check-badge">✓</span> End-to-end campaign management</li>
+        <li><span class="check-badge">✓</span> Multi-platform campaigns</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary">Start Your Campaign</a>
+    </div>
+    <div class="split-media">
+      <div class="glass-panel">
+        <h4 style="margin-bottom:16px;">Campaign Snapshot</h4>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(17,17,17,0.08); font-size:14px;"><span>Reach</span><strong>1.2M+</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(17,17,17,0.08); font-size:14px;"><span>Creators matched</span><strong>18</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(17,17,17,0.08); font-size:14px;"><span>Platforms</span><strong>Insta / YT / X</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; font-size:14px;"><span>Turnaround</span><strong>7 days</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOR CREATORS ===== -->
+<section class="section" id="creators">
+  <div class="container split reverse reveal">
+    <div class="split-text">
+      <span class="eyebrow">For Creators</span>
+      <h2>Grow With Nexus</h2>
+      <p>Whether you're just starting or already creating content, Nexus helps you connect with brands that fit your niche.</p>
+      <ul class="check-list">
+        <li><span class="check-badge">✓</span> Paid Collaborations</li>
+        <li><span class="check-badge">✓</span> Long-term Partnerships</li>
+        <li><span class="check-badge">✓</span> Easy Communication</li>
+        <li><span class="check-badge">✓</span> Dedicated Support</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary">Join Creator Network</a>
+    </div>
+    <div class="split-media">
+      <div class="glass-panel">
+        <h4 style="margin-bottom:16px;">Creator Perks</h4>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(17,17,17,0.08); font-size:14px;"><span>Avg. payout time</span><strong>3 days</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(17,17,17,0.08); font-size:14px;"><span>Niches open</span><strong>20+</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(17,17,17,0.08); font-size:14px;"><span>Onboarding</span><strong>Free</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; font-size:14px;"><span>Support</span><strong>1:1 dedicated</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="section bg-grey" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Process</span>
+      <h2>From goal to report, in six steps</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-step reveal">
+        <div class="t-num">1</div>
+        <div class="t-content"><h4>Tell us your goal</h4><p>Share what you want the campaign to achieve.</p></div>
+      </div>
+      <div class="t-step reveal">
+        <div class="t-num">2</div>
+        <div class="t-content"><h4>We shortlist creators</h4><p>Matched by niche, audience and platform.</p></div>
+      </div>
+      <div class="t-step reveal">
+        <div class="t-num">3</div>
+        <div class="t-content"><h4>Campaign planning</h4><p>Timelines, deliverables and creative direction.</p></div>
+      </div>
+      <div class="t-step reveal">
+        <div class="t-num">4</div>
+        <div class="t-content"><h4>Content approval</h4><p>Review and sign off before anything goes live.</p></div>
+      </div>
+      <div class="t-step reveal">
+        <div class="t-num">5</div>
+        <div class="t-content"><h4>Campaign goes live</h4><p>Content publishes across chosen platforms.</p></div>
+      </div>
+      <div class="t-step reveal">
+        <div class="t-num">6</div>
+        <div class="t-content"><h4>Performance report</h4><p>Full analytics and ROI breakdown, delivered to you.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2>Built for speed and fit</h2>
+    </div>
+    <div class="cards-6 reveal-stagger">
+      <div class="feature-card reveal" style="--i:0"><span class="feature-emoji">⚡</span><h4>Fast Response</h4></div>
+      <div class="feature-card reveal" style="--i:1"><span class="feature-emoji">🎯</span><h4>Niche Matching</h4></div>
+      <div class="feature-card reveal" style="--i:2"><span class="feature-emoji">📈</span><h4>Growth Focused</h4></div>
+      <div class="feature-card reveal" style="--i:3"><span class="feature-emoji">🤝</span><h4>Personal Support</h4></div>
+      <div class="feature-card reveal" style="--i:4"><span class="feature-emoji">📱</span><h4>Multi Platform</h4></div>
+      <div class="feature-card reveal" style="--i:5"><span class="feature-emoji">💡</span><h4>Creative Strategy</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CREATOR CATEGORIES ===== -->
+<section class="section bg-grey">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Creator Categories</span>
+      <h2>Every niche, covered</h2>
+    </div>
+    <div class="cat-grid reveal-stagger">
+      <div class="cat-chip reveal" style="--i:0"><span class="emoji">🎮</span>Gaming</div>
+      <div class="cat-chip reveal" style="--i:1"><span class="emoji">💻</span>Tech</div>
+      <div class="cat-chip reveal" style="--i:2"><span class="emoji">💄</span>Beauty</div>
+      <div class="cat-chip reveal" style="--i:3"><span class="emoji">📚</span>Education</div>
+      <div class="cat-chip reveal" style="--i:4"><span class="emoji">🏋</span>Fitness</div>
+      <div class="cat-chip reveal" style="--i:5"><span class="emoji">🍽</span>Food</div>
+      <div class="cat-chip reveal" style="--i:6"><span class="emoji">✈️</span>Travel</div>
+      <div class="cat-chip reveal" style="--i:7"><span class="emoji">🎭</span>Lifestyle</div>
+      <div class="cat-chip reveal" style="--i:8"><span class="emoji">💰</span>Finance</div>
+      <div class="cat-chip reveal" style="--i:9"><span class="emoji">🎬</span>Entertainment</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q">How do brands work with Nexus?<span class="faq-plus">+</span></button>
+        <div class="faq-a">Tell us your campaign goal and audience — we shortlist matching creators, handle negotiation, and manage the campaign end to end.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">How do creators join?<span class="faq-plus">+</span></button>
+        <div class="faq-a">Apply through the creator network form, share your platform and niche, and our team will onboard you and start matching you with brands.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Do you charge creators?<span class="faq-plus">+</span></button>
+        <div class="faq-a">Joining the Nexus creator network is free — we only take a share when a paid collaboration is booked.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">How long does campaign setup take?<span class="faq-plus">+</span></button>
+        <div class="faq-a">Most campaigns go from brief to shortlist within a few business days, depending on niche and platform.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">What platforms do you support?<span class="faq-plus">+</span></button>
+        <div class="faq-a">We run campaigns across Instagram, YouTube, and X, with more platforms added as our network grows.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="final-cta reveal">
+      <h2>Ready to Collaborate?</h2>
+      <p>Join the network or launch your first campaign with Nexus.</p>
+      <div class="final-btns">
+        <a href="mailto:campaigns.nexusdigital@gmail.com" class="btn btn-light">Become a Creator</a>
+        <a href="mailto:campaigns.nexusdigital@gmail.com" class="btn btn-outline" style="border-color:rgba(255,255,255,0.6); color:#fff;">Launch Your Campaign</a>
+      </div>
+      <div class="contact-meta">
+        <span>✉ campaigns.nexusdigital@gmail.com</span>
+        <span>📷 @nexus_digital.media</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-mark"></span>Nexus Digital Media</div>
+        <p class="footer-tag">Connect. Collaborate. Grow.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#brands">Brands</a></li>
+          <li><a href="#creators">Creators</a></li>
+          <li><a href="#process">Process</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="https://instagram.com/nexus_digital.media" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="mailto:campaigns.nexusdigital@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nexus Digital Media</span>
+      <span>Made with ♥ for creators & brands</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Cursor glow (desktop only)
+  const glow = document.getElementById('cursorGlow');
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    window.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('.btn, .card, .cat-chip, .stat-card, .feature-card, a').forEach(el => {
+      el.addEventListener('mouseenter', () => glow.classList.add('grow'));
+      el.addEventListener('mouseleave', () => glow.classList.remove('grow'));
+    });
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Animated counters
+  const counters = document.querySelectorAll('.stat-num[data-count]');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        let cur = 0;
+        const step = Math.max(1, Math.ceil(target / 60));
+        const tick = () => {
+          cur += step;
+          if (cur >= target) { el.textContent = target + '+'; }
+          else { el.textContent = cur; requestAnimationFrame(tick); }
+        };
+        tick();
+        counterIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterIO.observe(el));
+
+  document.querySelectorAll('.stat-num[data-text]').forEach(el => {
+    el.textContent = el.dataset.text;
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Smooth scroll offset for anchors (accounts for fixed header)
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const id = this.getAttribute('href');
+      if (id.length > 1) {
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          const y = target.getBoundingClientRect().top + window.scrollY - 84;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
